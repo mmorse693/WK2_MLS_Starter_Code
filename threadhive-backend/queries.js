@@ -21,7 +21,11 @@ async function query2() {
   console.log("Running Query 2...");
   try {
     const subreddit = await Subreddit.findOne({name: "programming"});
-    const theads = await Thread.find({subreddit: subreddit._id}, '-_id')
+    if (!subreddit) {
+        console.log("Subreddit 'programming' not found");
+        return;
+    }
+    const threads = await Thread.find({subreddit: subreddit._id}, '-_id')
               .populate('subreddit', 'name description -_id')
               .populate('author', 'name email -_id');
     console.log(theads); 
@@ -35,6 +39,10 @@ async function query2() {
 async function query3() {
   console.log("Running Query 3...");
   const user = await User.findOne({name: "Ethan"});
+  if (!user) {
+      console.log("User 'Ethan' not found");
+      return;
+  } 
   const threads = await Thread.find({author: user._id}, '-_id')
                               .populate('author', 'name email -_id')
                               .populate('subreddit', 'name description -_id');
@@ -83,6 +91,10 @@ async function query7() {
   try {
       const subreddit = await Subreddit.findOne({name: "devops"});
       const author = await User.findOne({name: "Ethan"});
+      if (!subreddit || !author) {
+          console.log("Subreddit 'devops' or User 'Ethan' not found");
+          return;
+      } 
       const thread = await Thread.create({
           title: "Docker and kubernetes?",
           content: "Which one is better for large-scale apps?",
@@ -188,17 +200,17 @@ async function query10() {
 
 async function runQueries() {
     // Uncomment the query you want to run
-    // await query1();
-    // await query2();
-    // await query3();
-    // await query4();
-    // await query5();
-    // await query6();
-    // await query7();
-    // await query8();
-    // await query9();
-    // await query10();
-    // await query11();
+    await query1();
+    await query2();
+    await query3();
+    await query4();
+    await query5();
+    await query6();
+    await query7();
+    await query8();
+    await query9();
+    await query10();
+    await query11();
     await query12();
 }
 
